@@ -1,0 +1,42 @@
+Model: LogisticRegression
+Accuracy: 0.7444
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       1.00      0.05      0.10        20
+           1       0.57      0.21      0.30       116
+           2       0.76      0.96      0.85       353
+
+    accuracy                           0.74       489
+   macro avg       0.78      0.41      0.42       489
+weighted avg       0.73      0.74      0.69       489
+
+------------------------------
+Model: LinearSVC
+Accuracy: 0.7382
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       1.00      0.30      0.46        20
+           1       0.47      0.30      0.37       116
+           2       0.78      0.91      0.84       353
+
+    accuracy                           0.74       489
+   macro avg       0.75      0.50      0.56       489
+weighted avg       0.72      0.74      0.71       489
+
+------------------------------
+Model: RandomForest
+Accuracy: 0.7607
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.67      0.20      0.31        20
+           1       0.56      0.34      0.43       116
+           2       0.80      0.93      0.86       353
+
+    accuracy                           0.76       489
+   macro avg       0.68      0.49      0.53       489
+weighted avg       0.74      0.76      0.73       489
+
+------------------------------

@@ -85,6 +85,8 @@ with st.form("exam_submission"):
 if submit_exam:
     vectorizer, svd, ml_model, nn = load_ml_resources()
     total_score = 0
+    max_score = sum(q[4] for q in questions)
+    graded_answers = []
     
     for q in questions:
         q_id, q_text, q_type, correct_ans, q_points = q
@@ -129,9 +131,28 @@ if submit_exam:
                 score, sim, feedback = 0, 0, "فشل تحميل الموديل"
             
         total_score += score
+        graded_answers.append((q_id, ans, score, sim, feedback))
+        
         st.write(f"**سؤال:** {q_text}")
         st.write(f"**نتيجتك:** {score}/{q_points} | **التقييم:** {feedback}")
         st.progress(min(max(sim, 0.0), 1.0))
         st.divider()
 
-    st.success(f"النتيجة النهائية: {total_score}")
+    # Save to database
+    try:
+        cur.execute(
+            "INSERT INTO submissions (exam_id, student_name, total_score, max_score) VALUES (?, ?, ?, ?)",
+            (exam_id, student_name, total_score, max_score)
+        )
+        submission_id = cur.lastrowid
+        
+        for q_id, student_ans, score, sim, feedback in graded_answers:
+            cur.execute(
+                "INSERT INTO answers (submission_id, question_id, student_answer, score, similarity, feedback) VALUES (?, ?, ?, ?, ?, ?)",
+                (submission_id, q_id, student_ans, score, sim, feedback)
+            )
+        conn.commit()
+        st.success(f"النتيجة النهائية: {total_score:.2f} / {max_score:.2f}")
+        st.success("🎉 تم تسجيل إجاباتك بنجاح في قاعدة البيانات!")
+    except Exception as e:
+        st.error(f"خطأ أثناء حفظ الإجابات في قاعدة البيانات: {e}")
